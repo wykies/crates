@@ -16,12 +16,12 @@ members = [
 anyhow = "1.0.103"
 clap = "4.6.1"
 db-types = { path = "crates/db-types", default-features = false }
-egui = { version = "0.37", default-features = false }
+egui = { version = "0.38", default-features = false }
 egui-helpers = { path = "crates/egui-helpers" }
-egui_extras = { version = "0.37", features = ["datepicker", "serde"] }
+egui_extras = { version = "0.38", features = ["datepicker", "serde"] }
 jiff = { version = "1", features = ["logging", "serde"] }
 ron = "0.12.2"
-rstest = "0.26.1"
+rstest = "0.27"
 rust_decimal = { version = "1.42.1", default-features = false, features = ["std"] }
 secrecy = { version = "0.10.3", features = ["serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
@@ -37,11 +37,6 @@ wykies-time = { path = "crates/wykies-time" }
 
 [profile.release]
 opt-level = 2 # fast and small wasm
-
-# https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html#testing-a-bugfix
-[patch.crates-io]
-egui_extras = { git = "https://github.com/c-git/egui", branch = "jiff-update" }
-egui = { git = "https://github.com/c-git/egui", branch = "jiff-update" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
