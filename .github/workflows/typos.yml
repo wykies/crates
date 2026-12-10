@@ -21,4 +21,4 @@ jobs:
       - name: Checkout Actions Repository
         uses: wykies/checkout@main
       - name: Check spelling of entire workspace
-        uses: crate-ci/typos@v1
+        uses: crate-ci/typos@main
