@@ -49,3 +49,18 @@ jobs:
           components: clippy
       - name: Linting
         run: cargo clippy --all-features -- -D warnings
+
+  shear:
+    name: Check unused dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: wykies/checkout@main
+        with:
+          submodules: recursive
+      - uses: wykies/setup-rust-toolchain@main
+      - name: Install cargo-binstall
+        uses: wykies/cargo-binstall@main
+      - name: Install cargo-shear
+        run: cargo binstall --no-confirm cargo-shear
+      - name: Run cargo shear
+        run: cargo shear --deny-warnings
