@@ -14,10 +14,8 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  SQLX_VERSION: 0.9.0 # When changing ensure the cache is invalidated
-  APP_USER: db_user
-  APP_USER_PWD: password
-  APP_DB_NAME: chat_demo
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
 
 jobs:
   tests:
@@ -28,6 +26,9 @@ jobs:
         with:
           submodules: recursive
       - uses: wykies/setup-rust-toolchain@main
+      # Uncomment if working on an egui project
+      # - name: Install egui dependencies
+      #   run: sudo apt-get install libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev
       - name: Run tests
         run: cargo test --workspace
 
@@ -40,10 +41,11 @@ jobs:
           submodules: recursive
       - uses: wykies/setup-rust-toolchain@main
         with:
+          toolchain: nightly
           components: rustfmt
           cache: false
       - name: Enforce formatting
-        run: cargo fmt --check
+        run: cargo fmt --all --check
 
   clippy:
     name: Clippy
@@ -70,3 +72,14 @@ jobs:
         run: cargo install cargo-workspace-lints --locked
       - name: Run check for inherited lints
         run: cargo workspace-lints
+
+  shear:
+    name: Check unused dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install cargo-binstall
+        uses: wykies/cargo-binstall@main
+      - name: Install cargo-shear
+        run: cargo binstall --no-confirm cargo-shear
+      - name: Run cargo shear
+        run: cargo shear --deny-warnings

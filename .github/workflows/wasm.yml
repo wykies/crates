@@ -1,0 +1,25 @@
+name: Rust WASM
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+  workflow_call:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  clippy_wasm:
+    name: Clippy WASM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: wykies/checkout@main
+      - uses: wykies/setup-rust-toolchain@main
+        with:
+          target: wasm32-unknown-unknown
+          components: clippy
+      - name: Linting
+        run: cargo clippy --target="wasm32-unknown-unknown" -- -D warnings
