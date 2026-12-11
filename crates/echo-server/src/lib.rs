@@ -30,8 +30,7 @@ struct Args {
     address: String,
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
+pub async fn run() -> Result<()> {
     let args = Args::parse();
     let bind_addr = format!("{}:{}", args.address, args.port);
 
