@@ -1810,7 +1810,6 @@ dependencies = [
  "sqlx",
  "thiserror",
  "uuid",
- "wykies-time",
 ]
 
 [[package]]

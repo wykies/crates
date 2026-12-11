@@ -15,7 +15,6 @@ rust_decimal = { workspace = true, features = ["macros", "serde"] }
 serde.workspace = true
 sqlx = { workspace = true, optional = true }
 thiserror.workspace = true
-wykies-time = { workspace = true, optional = true }
 
 [dev-dependencies]
 rstest.workspace = true
@@ -28,5 +27,5 @@ server_only = [
   "dep:db-types",
   "dep:sqlx",
 ]
-mysql = ["db-types/mysql", "wykies-time/mysql"]
-postgres = ["db-types/postgres", "wykies-time/postgres"]
+mysql = ["db-types/mysql"]
+postgres = ["db-types/postgres"]
