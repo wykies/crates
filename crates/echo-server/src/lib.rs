@@ -1,12 +1,12 @@
-#[expect(
-    clippy::print_stdout,
-    clippy::print_stderr,
-    reason = "this is a cli app"
-)]
 #[cfg(not(target_arch = "wasm32"))]
 pub use native::run;
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
+    #![expect(
+        clippy::print_stdout,
+        clippy::print_stderr,
+        reason = "this is a cli app"
+    )]
     use clap::{Parser, ValueEnum};
 
     use std::io::Result;
