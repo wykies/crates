@@ -77,6 +77,10 @@ jobs:
     name: Check unused dependencies
     runs-on: ubuntu-latest
     steps:
+      - uses: wykies/checkout@main
+        with:
+          submodules: recursive
+      - uses: wykies/setup-rust-toolchain@main
       - name: Install cargo-binstall
         uses: wykies/cargo-binstall@main
       - name: Install cargo-shear
