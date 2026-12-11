@@ -13,8 +13,8 @@ mod uuid;
 
 pub use string_constrained::AlwaysCase;
 
-number_wrapper!(Money);
-number_wrapper!(Hours);
+number_wrapper!(Money, pub);
+number_wrapper!(Hours, pub);
 
 impl Mul<Decimal> for Money {
     type Output = Self;
