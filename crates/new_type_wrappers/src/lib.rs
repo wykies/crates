@@ -1,8 +1,7 @@
 //!Extracted it into a separate crate as I keep needing it over and over
 
-use std::ops::{Div, Mul};
-
 use rust_decimal::Decimal;
+use std::ops::{Div, Mul};
 
 mod char_array;
 mod id;
@@ -55,6 +54,18 @@ impl Div<Hours> for Money {
     fn div(self, rhs: Hours) -> Self::Output {
         Self(self.0 / rhs.0)
     }
+}
+
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum ConversionError {
+    #[error("Empty not allowed for {type_name}")]
+    Empty { type_name: &'static str },
+    #[error("Maximum length exceeded. {max} allowed but found {actual} for {type_name}")]
+    MaxExceeded {
+        max: usize,
+        actual: usize,
+        type_name: &'static str,
+    },
 }
 
 #[cfg(test)]

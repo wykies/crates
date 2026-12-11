@@ -4,17 +4,17 @@ macro_rules! string_constrained_wrapper {
         #[derive(
             Debug, serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, PartialOrd, Ord,
         )]
-        pub struct $name(String);
+        pub(crate) struct $name(String);
 
         impl TryFrom<String> for $name {
-            type Error = ConversionError;
+            type Error = $crate::ConversionError;
 
             fn try_from(value: String) -> Result<Self, Self::Error> {
                 if value.is_empty() {
-                    return Err(ConversionError::Empty{type_name: stringify!($name)});
+                    return Err($crate::ConversionError::Empty{type_name: stringify!($name)});
                 }
                 if value.len() > Self::MAX_LENGTH {
-                    return Err(ConversionError::MaxExceeded {
+                    return Err($crate::ConversionError::MaxExceeded {
                         max: Self::MAX_LENGTH,
                         actual: value.len(),
                         type_name: stringify!($name),
@@ -31,7 +31,7 @@ macro_rules! string_constrained_wrapper {
         }
 
         impl TryFrom<&str> for $name {
-            type Error = ConversionError;
+            type Error = $crate::ConversionError;
 
             fn try_from(value: &str) -> Result<Self, Self::Error> {
                 value.to_string().try_into()
@@ -42,7 +42,9 @@ macro_rules! string_constrained_wrapper {
         impl $name {
             pub const MAX_LENGTH: usize = $max_length;
 
-            pub fn try_from_opt(value: Option<String>) -> Result<Option<Self>, ConversionError> {
+            #[allow(clippy::allow_attributes, reason = "cannot use expect as it is sometimes used")]
+            #[allow(unused, reason = "may not always be used by all callers")]
+            pub fn try_from_opt(value: Option<String>) -> Result<Option<Self>, $crate::ConversionError> {
                 match value {
                     Some(value) if value.is_empty() => Ok(None),
                     Some(value) => Ok(Some(value.try_into()?)),
@@ -50,6 +52,8 @@ macro_rules! string_constrained_wrapper {
                 }
             }
 
+            #[allow(clippy::allow_attributes, reason = "cannot use expect as it is sometimes used")]
+            #[allow(unused, reason = "may not always be used by all callers")]
             pub fn as_str(&self) -> &str {
                 self.0.as_str()
             }
@@ -116,4 +120,14 @@ pub enum AlwaysCase {
     Any,
     Lower,
     Upper,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ensure_macro_compiles() {
+        string_constrained_wrapper!(TestStrType, 10, AlwaysCase::Any);
+    }
 }

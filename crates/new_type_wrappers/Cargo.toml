@@ -1,16 +1,29 @@
 [package]
 name = "new_type_wrappers"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
-
-[dependencies]
-anyhow.workspace = true
-egui.workspace = true
-rust_decimal = { workspace = true, features = ["macros", "serde"] }
-serde.workspace = true
 
 [lints]
 workspace = true
 
+[dependencies]
+anyhow.workspace = true
+db-types = { workspace = true, optional = true }
+egui.workspace = true
+rust_decimal = { workspace = true, features = ["macros", "serde"] }
+serde.workspace = true
+sqlx = { workspace = true, optional = true }
+thiserror.workspace = true
+wykies-time = { workspace = true, optional = true }
+
 [dev-dependencies]
 rstest.workspace = true
+
+[features]
+default = []
+server_only = [
+  "dep:db-types",
+  "dep:sqlx",
+]
+mysql = ["db-types/mysql", "wykies-time/mysql"]
+postgres = ["db-types/postgres", "wykies-time/postgres"]

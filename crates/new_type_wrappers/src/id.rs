@@ -98,3 +98,12 @@ macro_rules! id_wrapper {
         }
     };
 }
+
+#[cfg(test)]
+mod tests {
+
+    #[test]
+    fn ensure_macro_compiles() {
+        id_wrapper!(TestId, TestErrorType);
+    }
+}

@@ -9,7 +9,7 @@ macro_rules! char_array_wrapper {
         impl $name {
             pub const LENGTH: usize = $length;
 
-            pub fn try_from_opt(value: Option<String>) -> Result<Option<Self>, ConversionError> {
+            pub fn try_from_opt(value: Option<String>) -> Result<Option<Self>, $crate::ConversionError> {
                 match value {
                     Some(value) if value.is_empty() => Ok(None),
                     Some(value) => Ok(Some(value.try_into()?)),
@@ -30,16 +30,16 @@ macro_rules! char_array_wrapper {
         }
 
         impl TryFrom<String> for $name {
-            type Error = ConversionError;
+            type Error = $crate::ConversionError;
 
             fn try_from(value: String) -> Result<Self, Self::Error> {
                 if value.is_empty() {
-                    return Err(ConversionError::Empty {
+                    return Err($crate::ConversionError::Empty {
                         type_name: stringify!($name),
                     });
                 }
                 if value.len() > Self::LENGTH {
-                    return Err(ConversionError::MaxExceeded {
+                    return Err($crate::ConversionError::MaxExceeded {
                         max: Self::LENGTH,
                         actual: value.len(),
                         type_name: stringify!($name),
@@ -64,7 +64,7 @@ macro_rules! char_array_wrapper {
         }
 
         impl TryFrom<&str> for $name {
-            type Error = ConversionError;
+            type Error = $crate::ConversionError;
 
             fn try_from(value: &str) -> Result<Self, Self::Error> {
                 value.to_string().try_into()
@@ -106,4 +106,14 @@ macro_rules! char_array_wrapper {
             }
         }
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::AlwaysCase;
+
+    #[test]
+    fn ensure_macro_compiles() {
+        char_array_wrapper!(TestChar, 5, AlwaysCase::Any);
+    }
 }

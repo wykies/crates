@@ -1362,13 +1362,17 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "new_type_wrappers"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
+ "db-types",
  "egui",
  "rstest",
  "rust_decimal",
  "serde",
+ "sqlx",
+ "thiserror",
+ "wykies-time",
 ]
 
 [[package]]
