@@ -112,12 +112,39 @@ macro_rules! char_array_wrapper {
 
 #[cfg(test)]
 mod tests {
-    use crate::AlwaysCase;
+    #![expect(clippy::unwrap_used, reason = "ok in tests")]
+    use crate::{AlwaysCase, ConversionError};
+    use rstest::rstest;
+
+    char_array_wrapper!(CharArrayTest, 3, AlwaysCase::Lower);
+    char_array_wrapper!(Username, 10, AlwaysCase::Upper);
 
     #[test]
     fn ensure_macro_compiles() {
         char_array_wrapper!(TestCharPrivate, 5, AlwaysCase::Any);
         char_array_wrapper!(TestCharPub, 5, AlwaysCase::Any, pub);
         char_array_wrapper!(TestCharPubCrate, 5, AlwaysCase::Any, pub(crate));
+    }
+
+    #[rstest]
+    #[case::empty("", ConversionError::Empty{type_name: "Username"})]
+    #[case::too_long("a".repeat(11), ConversionError::MaxExceeded{max:10, actual:11, type_name: "Username"})]
+    fn illegal_username(#[case] name: String, #[case] expect: ConversionError) {
+        // Act
+        let actual: Result<Username, ConversionError> = name.try_into();
+
+        // Assert
+        assert_eq!(actual.unwrap_err(), expect);
+    }
+
+    #[rstest]
+    #[case::empty("", ConversionError::Empty{type_name: "CharArrayTest"})]
+    #[case::too_long("a".repeat(5), ConversionError::MaxExceeded{max:3, actual:5, type_name: "CharArrayTest"})]
+    fn illegal_char_array(#[case] value: String, #[case] expect: ConversionError) {
+        // Act
+        let actual: Result<CharArrayTest, ConversionError> = value.try_into();
+
+        // Assert
+        assert_eq!(actual.unwrap_err(), expect);
     }
 }
