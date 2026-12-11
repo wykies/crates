@@ -7,6 +7,9 @@ description = "Simple time wrappers to make mistakes harder to make"
 [lints]
 workspace = true
 
+[package.metadata.cargo-shear]
+ignored = ["sqlx"] # used in macro
+
 [dependencies]
 db-types = { workspace = true, optional = true }
 jiff.workspace = true
