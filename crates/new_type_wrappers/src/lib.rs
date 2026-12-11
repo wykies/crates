@@ -68,6 +68,13 @@ pub enum ConversionError {
     },
 }
 
+#[cfg(feature = "server_only")]
+impl actix_web::error::ResponseError for ConversionError {
+    fn status_code(&self) -> actix_web::http::StatusCode {
+        actix_web::http::StatusCode::INTERNAL_SERVER_ERROR
+    }
+}
+
 #[cfg(test)]
 mod tests {
     #![expect(clippy::unwrap_used)]

@@ -13,6 +13,7 @@ members = [
 ]
 
 [workspace.dependencies]
+actix-web = { version = "4.14.0", features = ["rustls-0_23"] }
 anyhow = "1.0.103"
 clap = "4.6.1"
 db-types = { path = "crates/db-types", default-features = false }
