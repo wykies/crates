@@ -32,6 +32,7 @@ tokio = { version = "1.52.3", default-features = false }
 tokio-util = "0.7.18"
 tracing = "0.1.44"
 umya-spreadsheet = { version = "4", git = "https://github.com/c-git/umya-spreadsheet", default-features = false, features = ["jiff"], branch = "time-optional" }
+uuid = "1"
 web-time = "1.1.0"
 wykies-time = { path = "crates/wykies-time" }
 

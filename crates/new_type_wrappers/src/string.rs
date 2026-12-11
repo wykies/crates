@@ -1,8 +1,8 @@
 #[macro_export]
 macro_rules! string_wrapper {
-    ($name: ident) => {
+    ($name: ident $(, $v:vis)?) => {
         #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
-        pub(crate) struct $name(String);
+        $($v)? struct $name(String);
 
         impl TryFrom<String> for $name {
             type Error = anyhow::Error;
@@ -64,4 +64,15 @@ macro_rules! string_wrapper {
             }
         }
     };
+}
+
+#[cfg(test)]
+mod tests {
+
+    #[test]
+    fn ensure_macro_compiles() {
+        string_wrapper!(TestStringPrivate);
+        string_wrapper!(TestStringPub, pub);
+        string_wrapper!(TestStringPubCrate, pub(crate));
+    }
 }

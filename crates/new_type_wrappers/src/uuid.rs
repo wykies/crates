@@ -1,9 +1,11 @@
 #[macro_export]
 macro_rules! uuid_wrapper {
-    ($name: ident) => {
+    ($name: ident $(, $v:vis)?) => {
         #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
-        pub(crate) struct $name(uuid::Uuid);
+        $($v)? struct $name(uuid::Uuid);
 
+        #[allow(clippy::allow_attributes, reason = "cannot use expect as it is sometimes used")]
+        #[allow(dead_code, reason = "may not always be used by all callers")]
         impl $name {
             pub(crate) fn as_uuid(&self) -> &uuid::Uuid{
                 &self.0
@@ -29,4 +31,15 @@ macro_rules! uuid_wrapper {
         }
 
     };
+}
+
+#[cfg(test)]
+mod tests {
+
+    #[test]
+    fn ensure_macro_compiles() {
+        uuid_wrapper!(TestUuidPrivate);
+        uuid_wrapper!(TestUuidPub, pub);
+        uuid_wrapper!(TestUuidPubCrate, pub(crate));
+    }
 }

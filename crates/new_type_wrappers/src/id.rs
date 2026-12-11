@@ -1,8 +1,8 @@
 #[macro_export]
 macro_rules! id_wrapper {
-    ($name: ident, $error_name: ident) => {
+    ($name: ident, $error_name: ident $(, $v:vis)?) => {
         #[derive(Debug, thiserror::Error, PartialEq, Eq)]
-        pub enum $error_name {
+        $($v)? enum $error_name {
             #[error("Negative values not supported as {name}. Value: {0}", name = stringify!($name))]
             NegativeI32(i32),
             #[error("Internal value of {name} is too large for i32. Value: {0:?}", name = stringify!($name))]
@@ -23,7 +23,7 @@ macro_rules! id_wrapper {
             Copy,
             Hash,
         )]
-        pub struct $name(u64);
+        $($v)? struct $name(u64);
 
         impl std::fmt::Display for $name {
             fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -104,6 +104,8 @@ mod tests {
 
     #[test]
     fn ensure_macro_compiles() {
-        id_wrapper!(TestId, TestErrorType);
+        id_wrapper!(TestIdPrivate, TestErrorTypePrivate);
+        id_wrapper!(TestIdPub, TestErrorTypePub, pub);
+        id_wrapper!(TestIdPubCrate, TestErrorTypePubCrate, pub(crate));
     }
 }

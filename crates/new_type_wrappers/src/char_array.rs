@@ -1,11 +1,13 @@
 #[macro_export]
 macro_rules! char_array_wrapper {
-    ($name: ident, $length: expr, $always_case: expr) => {
+    ($name: ident, $length: expr, $always_case: expr $(, $v:vis)?) => {
         #[derive(
             Debug, serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Copy
         )]
-        pub struct $name([char; Self::LENGTH]);
+        $($v)? struct $name([char; Self::LENGTH]);
 
+        #[allow(clippy::allow_attributes, reason = "cannot use expect as it is sometimes used")]
+        #[allow(dead_code, reason = "may not always be used by all callers")]
         impl $name {
             pub const LENGTH: usize = $length;
 
@@ -114,6 +116,8 @@ mod tests {
 
     #[test]
     fn ensure_macro_compiles() {
-        char_array_wrapper!(TestChar, 5, AlwaysCase::Any);
+        char_array_wrapper!(TestCharPrivate, 5, AlwaysCase::Any);
+        char_array_wrapper!(TestCharPub, 5, AlwaysCase::Any, pub);
+        char_array_wrapper!(TestCharPubCrate, 5, AlwaysCase::Any, pub(crate));
     }
 }

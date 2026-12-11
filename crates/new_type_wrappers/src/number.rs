@@ -1,6 +1,6 @@
 #[macro_export]
 macro_rules! number_wrapper {
-    ($name: ident) => {
+    ($name: ident $(, $v:vis)?) => {
         #[derive(
             Debug,
             Default,
@@ -13,8 +13,10 @@ macro_rules! number_wrapper {
             Ord,
             Eq,
         )]
-        pub struct $name(rust_decimal::Decimal);
+        $($v)? struct $name(rust_decimal::Decimal);
 
+        #[allow(clippy::allow_attributes, reason = "cannot use expect as it is sometimes used")]
+        #[allow(dead_code, reason = "may not always be used by all callers")]
         impl $name {
             pub const ZERO: Self = Self::new(rust_decimal::dec!(0));
             pub const THRESHOLD_DECIMAL_PLACES: u32 = 5;
@@ -163,4 +165,15 @@ macro_rules! number_wrapper {
             }
         }
     };
+}
+
+#[cfg(test)]
+mod tests {
+
+    #[test]
+    fn ensure_macro_compiles() {
+        number_wrapper!(TestNumberPrivate);
+        number_wrapper!(TestNumberPub, pub);
+        number_wrapper!(TestNumberPubCrate,pub(crate));
+    }
 }
