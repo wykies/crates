@@ -1,14 +1,18 @@
-//! Finally extracted it into a separate crate as I keep needing it over and
-//! over
+//!Extracted it into a separate crate as I keep needing it over and over
 
 use std::ops::{Div, Mul};
 
 use rust_decimal::Decimal;
 
+mod char_array;
+mod id;
 mod number;
 mod string;
+mod string_constrained;
 mod string_id;
 mod uuid;
+
+pub use string_constrained::AlwaysCase;
 
 number_wrapper!(Money);
 number_wrapper!(Hours);
